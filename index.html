@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prestige Wear - Luxury Watches Store</title>
+<meta name="description" content="Prestige Wear — shop premium luxury watches online. Browse our curated collection, view products in detail, and order with Cash on Delivery.">
+<meta name="keywords" content="luxury watches, Prestige Wear, premium watches online, buy watches Pakistan">
+<meta name="author" content="Prestige Wear">
+<link rel="canonical" href="https://prestigewear.vercel.app/">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- Open Graph / Social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prestige Wear - Luxury Watches Store">
+<meta property="og:description" content="Shop premium luxury watches online. Browse our curated collection and order with Cash on Delivery.">
+<meta property="og:image" content="/og-image.png">
+<meta property="og:url" content="https://prestigewear.vercel.app/">
+
+<!-- Twitter card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prestige Wear - Luxury Watches Store">
+<meta name="twitter:description" content="Shop premium luxury watches online. Browse our curated collection and order with Cash on Delivery.">
+<meta name="twitter:image" content="/og-image.png">
+
+<!-- EmailJS SDK for order email notifications -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- Supabase JS SDK (database backend for products & orders) -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+<div class="bg-gradient">
+  <div class="glow-accent glow-1"></div>
+  <div class="glow-accent glow-2"></div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="logo">PRESTIGE WEAR</div>
+  <nav>
+    <a href="javascript:void(0)" data-scroll-target="home">Home</a>
+    <a href="javascript:void(0)" data-scroll-target="shop">Shop</a>
+    <a href="javascript:void(0)" data-scroll-target="about">About</a>
+    <a href="javascript:void(0)" data-scroll-target="contact">Contact</a>
+    <div class="nav-icons">
+      <div class="search-wrap" id="searchWrap">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search watches...">
+        <button class="icon-btn" id="searchOpenBtn">🔍</button>
+      </div>
+      <button class="icon-btn">❤️</button>
+      <button class="icon-btn" id="cartOpenBtn" title="Cart">🛒<span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- Main Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h2>Luxury Collection</h2>
+    <h1 id="heroTitle">Timeless Elegance.</h1>
+    <p id="heroDesc">Discover our exclusive collection of premium watches designed for those who appreciate fine craftsmanship, precision, and timeless style. Each timepiece is a masterpiece of engineering and elegance.</p>
+    <button class="cta-btn">Explore Collection</button>
+  </div>
+
+  <div class="product-showcase">
+    <div class="carousel-container">
+      <div class="carousel-item active">
+        <img src="/assets/a7c3c587f7.png" alt="Rolex Green Watch">
+      </div>
+      <div class="carousel-item">
+        <img src="/assets/b2834577bc.png" alt="Lumi Black Watch">
+      </div>
+      <div class="carousel-item">
+        <img src="/assets/5db4b8ccb4.png" alt="Sartelli Brown Watch">
+      </div>
+      <div class="carousel-item">
+        <img src="/assets/0e0e936bfa.png" alt="Patek Philippe Watch">
+      </div>
+      <div class="carousel-item">
+        <img src="/assets/91723cadec.png" alt="Rolex Blue Watch">
+      </div>
+      <div class="carousel-item">
+        <img src="/assets/ad0ed92fae.png" alt="Rolex Blue Gold Watch">
+      </div>
+    </div>
+
+    <div class="product-badge" id="badgeText">Premium Watch</div>
+    <div class="price-tag" id="priceTag">$8,999</div>
+
+    <div class="carousel-controls">
+      <div class="carousel-dot active" onclick="goToSlide(0)"></div>
+      <div class="carousel-dot" onclick="goToSlide(1)"></div>
+      <div class="carousel-dot" onclick="goToSlide(2)"></div>
+      <div class="carousel-dot" onclick="goToSlide(3)"></div>
+      <div class="carousel-dot" onclick="goToSlide(4)"></div>
+      <div class="carousel-dot" onclick="goToSlide(5)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Explore Products Section -->
+<section class="explore-section" id="shop">
+  <div class="explore-header">
+    <h3>Our Collection</h3>
+  </div>
+
+  <div class="products-carousel">
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/assets/a7c3c587f7.png" alt="Rolex Green">
+      </div>
+      <div class="product-name">Rolex Submariner</div>
+      <div class="product-price" id="cardPrice0" data-pid="0">$8,999</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/assets/b2834577bc.png" alt="Lumi Black">
+      </div>
+      <div class="product-name">Lumi Black Edition</div>
+      <div class="product-price" id="cardPrice1" data-pid="1">$3,499</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/assets/5db4b8ccb4.png" alt="Sartelli Brown">
+      </div>
+      <div class="product-name">Sartelli Amoré</div>
+      <div class="product-price" id="cardPrice2" data-pid="2">$2,199</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/assets/0e0e936bfa.png" alt="Patek Philippe">
+      </div>
+      <div class="product-name">Patek Philippe</div>
+      <div class="product-price" id="cardPrice3" data-pid="3">$12,499</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/assets/91723cadec.png" alt="Rolex Blue">
+      </div>
+      <div class="product-name">Rolex Day-Date</div>
+      <div class="product-price" id="cardPrice4" data-pid="4">$9,899</div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">
+        <img src="/assets/ad0ed92fae.png" alt="Rolex Blue Gold">
+      </div>
+      <div class="product-name">Rolex Datejust</div>
+      <div class="product-price" id="cardPrice5" data-pid="5">$11,499</div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products Section -->
+<section class="explore-section" id="featured">
+  <div class="explore-header">
+    <h3>Featured Products</h3>
+  </div>
+
+  <div class="products-carousel" id="featuredCarousel">
+    <!-- Featured product cards are rendered dynamically by renderFeatured() -->
+  </div>
+</section>
+
+<!-- Coming Soon Products Section -->
+<section class="explore-section" id="comingSoon" style="display:none;">
+  <div class="explore-header">
+    <h3>Coming Soon</h3>
+  </div>
+
+  <div class="products-carousel" id="comingSoonCarousel">
+    <!-- Locked / upcoming product cards are rendered dynamically by renderComingSoon() -->
+  </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="explore-section" id="about">
+  <div class="explore-header">
+    <h3>Why Choose Us</h3>
+  </div>
+
+  <div class="products-carousel">
+    <div class="product-card" style="cursor:default;">
+      <div class="product-image" style="height:auto; margin-bottom:16px;">
+        <div style="width:76px; height:76px; border-radius:50%; background: rgba(0,217,255,0.15); border:1px solid rgba(0,217,255,0.4); display:flex; align-items:center; justify-content:center; font-size:34px;">
+          🏆
+        </div>
+      </div>
+      <div class="product-name">About Us</div>
+      <div style="font-size:14px; color:#aaa; line-height:1.8; position:relative; z-index:2; margin-top:8px;">
+        Since 2024, Prestige Wear has been committed to bringing customers quality watches that combine elegance, style, and affordability. We proudly offer delivery across Pakistan.
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:default;">
+      <div class="product-image" style="height:auto; margin-bottom:16px;">
+        <div style="width:76px; height:76px; border-radius:50%; background: rgba(0,217,255,0.15); border:1px solid rgba(0,217,255,0.4); display:flex; align-items:center; justify-content:center; font-size:34px;">
+          🛵
+        </div>
+      </div>
+      <div class="product-name">Cash on Delivery</div>
+      <div style="font-size:14px; color:#aaa; line-height:1.8; position:relative; z-index:2; margin-top:8px;">
+        At Prestige Wear, we offer Cash on Delivery across Pakistan, so you can shop with confidence and pay when your order arrives at your doorstep.
+      </div>
+    </div>
+
+    <div class="product-card" style="cursor:default;">
+      <div class="product-image" style="height:auto; margin-bottom:16px;">
+        <div style="width:76px; height:76px; border-radius:50%; background: rgba(0,217,255,0.15); border:1px solid rgba(0,217,255,0.4); display:flex; align-items:center; justify-content:center; font-size:34px;">
+          😊
+        </div>
+      </div>
+      <div class="product-name">Customer Satisfaction</div>
+      <div style="font-size:14px; color:#aaa; line-height:1.8; position:relative; z-index:2; margin-top:8px;">
+        Our priority is your happiness — quality products, honest service, and support you can rely on.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" style="padding:40px 60px; border-top:1px solid rgba(0,217,255,0.1); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; position:relative; z-index:5; scroll-margin-top:90px;">
+  <div style="color:#777; font-size:13px;">© 2026 Prestige Wear. All rights reserved.</div>
+  <button class="admin-btn" id="adminOpenBtn" title="Admin Panel" style="width:auto; height:auto; border-radius:50px; padding:10px 22px; border:1px solid rgba(0,217,255,0.3); background:rgba(0,217,255,0.05); color:#00d9ff; font-size:13px; cursor:pointer; display:flex; align-items:center; gap:8px; transition:all 0.3s;">⚙️ Admin</button>
+</footer>
+
+<!-- Chatbot Widget -->
+<button class="chat-fab" id="chatFabBtn" title="Chat with us">🤖</button>
+<a href="https://wa.me/923298499318" target="_blank" rel="noopener noreferrer" id="whatsappFabBtn" class="whatsapp-fab" title="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16.001 3C9.107 3 3.5 8.607 3.5 15.5c0 2.34.646 4.53 1.77 6.402L3 29l7.29-2.222A12.44 12.44 0 0 0 16 28.5c6.894 0 12.5-5.607 12.5-12.5S22.895 3 16.001 3zm0 22.75c-2.06 0-4.06-.555-5.8-1.606l-.416-.246-4.327 1.319 1.348-4.19-.27-.43A10.19 10.19 0 0 1 5.75 15.5c0-5.652 4.6-10.25 10.25-10.25S26.25 9.848 26.25 15.5 21.652 25.75 16.001 25.75zm5.65-7.68c-.31-.155-1.833-.905-2.117-1.008-.284-.104-.49-.155-.697.154-.207.31-.8 1.008-.98 1.215-.181.207-.362.233-.672.078-.31-.155-1.31-.483-2.494-1.538-.922-.822-1.544-1.837-1.725-2.147-.181-.31-.02-.478.136-.632.14-.14.31-.362.465-.543.155-.181.207-.31.31-.517.104-.207.052-.388-.026-.543-.078-.155-.697-1.68-.955-2.301-.252-.605-.508-.523-.697-.532l-.594-.01c-.207 0-.543.078-.827.388-.284.31-1.084 1.06-1.084 2.585 0 1.525 1.11 2.998 1.265 3.205.155.207 2.183 3.335 5.29 4.677.74.319 1.317.51 1.767.652.742.236 1.417.203 1.95.123.595-.089 1.833-.75 2.092-1.474.259-.724.259-1.344.181-1.474-.078-.13-.284-.207-.594-.362z"/></svg>
+</a>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div>
+      <div class="chat-header-title">Prestige Wear Assistant</div>
+      <div class="chat-header-sub">🟢 Online</div>
+    </div>
+    <button class="chat-close-btn" id="chatCloseBtn">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-quick-replies" id="chatQuickReplies"></div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Type your question...">
+    <button class="chat-send-btn" id="chatSendBtn">➤</button>
+  </div>
+</div>
+
+<!-- Cart Panel -->
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-panel">
+    <div class="cart-panel-header">
+      <h2>Your Cart</h2>
+      <button class="cart-close-btn" id="cartCloseBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- cart rows injected by JS -->
+    </div>
+    <div class="cart-panel-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <span id="cartTotal">Rs 0</span>
+      </div>
+      <button class="product-buy-btn" id="cartCheckoutBtn" style="width:100%; margin-top:14px;">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Panel -->
+<div class="product-overlay" id="productOverlay">
+  <div class="product-panel">
+    <div class="product-panel-header">
+      <h2 id="productPanelTitle">Product Details</h2>
+      <button class="product-close-btn" id="productCloseBtn">✕</button>
+    </div>
+    
+    <div class="product-image">
+      <img id="productPanelImage" src="" alt="Product" style="display:none;">
+    </div>
+    
+    <div class="product-badge" id="productPanelBadge"></div>
+    <div class="product-title" id="productPanelName"></div>
+    <div class="product-price" id="productPanelPrice"></div>
+    <div class="product-description" id="productPanelDesc"></div>
+    
+    <button class="product-buy-btn" id="productPanelBuyBtn">Buy Now</button>
+    
+    <div class="product-order-form" id="productOrderForm">
+      <h3>Complete Your Order</h3>
+      <input type="text" id="productFName" placeholder="Full Name" />
+      <input type="text" id="productFMobile" placeholder="Mobile Number" />
+      <input type="text" id="productFAddress" placeholder="Address" />
+      <div class="row">
+        <input type="text" id="productFCity" placeholder="City" />
+        <input type="text" id="productFPostal" placeholder="Postal Code" />
+      </div>
+      <button class="product-submit-btn" id="productSubmitBtn">Place Order</button>
+    </div>
+    
+    <div class="product-confirm" id="productConfirmMsg">✓ Your order has been placed successfully! We will contact you soon.</div>
+  </div>
+</div>
+
+<div class="admin-overlay" id="adminLoginOverlay">
+  <div class="admin-panel" style="max-width:360px; padding:30px;">
+    <div class="admin-panel-header">
+      <h2>Admin Login</h2>
+      <button class="admin-close-btn" id="adminLoginCloseBtn">✕</button>
+    </div>
+    <div style="margin-top:10px;">
+      <div style="font-size:13px; color:#aaa; margin-bottom:8px;">Password</div>
+      <input type="password" id="adminPasswordInput" placeholder="Enter admin password" style="width:100%; padding:12px; border-radius:8px; border:1px solid rgba(0,217,255,0.3); background:rgba(0,217,255,0.05); color:#fff; font-size:14px;">
+      <div id="adminLoginError" style="color:#ff5c7c; font-size:13px; margin-top:10px; display:none;">❌ Incorrect password.</div>
+      <button id="adminLoginSubmitBtn" style="width:100%; margin-top:20px; padding:12px; border:none; border-radius:8px; background:linear-gradient(135deg, #00d9ff, #0099ff); color:#000; font-weight:600; cursor:pointer; font-size:14px;">Login</button>
+    </div>
+  </div>
+</div>
+
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-panel-header">
+      <h2>Admin Panel</h2>
+      <button class="admin-close-btn" id="adminCloseBtn">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" id="tabProductsBtn">Manage Products</button>
+      <button class="admin-tab-btn" id="tabAddProductBtn">Add Product</button>
+      <button class="admin-tab-btn" id="tabOrdersBtn">Orders</button>
+    </div>
+    <div id="productsTabContent">
+      <div class="admin-table" id="adminTable">
+        <!-- rows injected by JS -->
+      </div>
+      <div class="admin-panel-footer">Prices are shown to customers in Pakistani Rupees (PKR).</div>
+    </div>
+    <div id="addProductTabContent" style="display:none;">
+      <div class="add-product-form">
+        <h3 style="margin-bottom: 25px; font-size: 18px; color: #00d9ff;">Add New Product</h3>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="addProductName" placeholder="e.g., Rolex Submariner" />
+          </div>
+          <div class="form-group">
+            <label>Price (PKR)</label>
+            <input type="number" id="addProductPrice" placeholder="e.g., 2500000" min="0" step="1000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Badge / Tag</label>
+          <input type="text" id="addProductBadge" placeholder="e.g., Premium Watch, New Arrival" />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="addProductDesc" placeholder="Product description..."></textarea>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:10px;">
+          <input type="checkbox" id="addProductFeatured" style="width:18px; height:18px; accent-color:#00d9ff; cursor:pointer;">
+          <label for="addProductFeatured" style="margin:0; cursor:pointer;">⭐ Show this product in "Featured Products" section</label>
+        </div>
+
+        <div class="form-group" style="display:flex; align-items:center; gap:10px;">
+          <input type="checkbox" id="addProductLocked" style="width:18px; height:18px; accent-color:#00d9ff; cursor:pointer;">
+          <label for="addProductLocked" style="margin:0; cursor:pointer;">🔒 Add as "Coming Soon" (locked, price hidden, not clickable)</label>
+        </div>
+
+        <div class="image-upload-wrapper">
+          <label class="image-upload-label">Product Image</label>
+          <input type="file" id="addProductImage" class="image-upload-input" accept="image/*" />
+          <div class="image-upload-btn" id="imageUploadBtn">
+            📸 Click to upload or drag & drop
+          </div>
+          <div class="image-preview" id="imagePreview">
+            <img id="previewImg" src="" alt="Preview" />
+            <div class="image-preview-name" id="previewName"></div>
+          </div>
+        </div>
+
+        <button class="add-product-btn" id="submitAddProductBtn">Add Product</button>
+      </div>
+    </div>
+    <div id="ordersTabContent" style="display:none;">
+      <div class="orders-table" id="ordersTable">
+        <!-- order rows injected by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
